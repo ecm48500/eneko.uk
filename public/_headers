@@ -1,0 +1,10 @@
+# images and the lazily loaded desktop: cached by the browser, refreshed in the background
+/*.avif
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/omarchy.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+# pinned unkernel release: never changes
+/unkernel/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,21 @@
+
+  eneko cornejo merodio
+
+  - Studied medicine at Universidad de Navarra, 2018–2024
+  - Then research at the Lab for AI in Medicine, Uniklinik RWTH Aachen
+  - Helped build a model that finds the same landmark on any X-ray
+  - Radiology resident there since 2026
+  - Helping my brother Urko grow bidaiesim (bidaiesim.com),
+    travel eSIMs out of Bilbao
+
+  off hours
+  - Built a tool for writing papers: every number, table and figure
+    in the manuscript is generated from the data, so nothing gets
+    typed twice and nothing drifts
+  - Hosting my own email, and building the client I actually want
+    on top: all my inboxes in one calm place, with AI that tells me
+    what I'm missing
+  - Whatever else breaks first
+
+  write to me: open eneko.uk in a browser, double-click "Mail Eneko".
+
