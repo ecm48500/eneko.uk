@@ -219,6 +219,9 @@ a{color:inherit}
 @media (max-width:700px){
   #icons{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;width:calc(100% - 16px);height:auto}
   .ico{width:auto}
+  /* the viewer is visible before any script runs, so CSS puts it where windows.js will (no jump) */
+  #w-pacs:not([data-placed]){left:6px;top:144px;width:calc(100% - 12px);height:calc(100% - 150px)}
+  .tb{height:32px}.tb button{width:26px;height:26px}
   #desk .win.maximized{border-width:0}#desk .win.maximized .tb{border-radius:0;margin:0}
   #desk input,#desk textarea,#desk select{font-size:16px!important}
   #tasks button{flex-basis:110px}
