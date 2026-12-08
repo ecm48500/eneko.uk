@@ -1,0 +1,47 @@
+/* The Linux side (Omarchy homage). Colours come from the theme as CSS variables, set in js/omarchy/omarchy.js */
+#om{position:fixed;inset:0;z-index:99995;color:var(--fg);font:13px/1.55 ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  background:radial-gradient(ellipse at 20% 0%,var(--wp2),transparent 60%),radial-gradient(ellipse at 90% 100%,var(--wp3),transparent 55%),var(--wp1);user-select:none;-webkit-user-select:none}
+#om[hidden]{display:none}
+#om *{box-sizing:border-box}
+#om a{color:var(--ac);text-decoration:none}#om a:hover{text-decoration:underline}
+#om .ombar{position:absolute;left:0;right:0;top:0;height:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px;font-size:12px;background:var(--bg)}
+#om .ombar .l,#om .ombar .r{display:flex;gap:2px;align-items:center}#om .ombar .r{justify-content:flex-end;gap:12px}
+#om .ombar button{background:none;border:0;color:var(--dim);font:inherit;cursor:pointer;padding:0 6px;line-height:26px}
+#om .ombar button.on{color:var(--ac)}#om .ombar button.has{color:var(--fg)}#om .ombar button:hover{color:var(--ac)}
+#om .ombar .hint{color:var(--dim)}
+#om .tiles{position:absolute;left:0;right:0;top:26px;bottom:0}
+#om .win{position:absolute;display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--b2);overflow:hidden;transition:left .18s,top .18s,width .18s,height .18s,opacity .18s}
+#om .win.on{border-color:var(--ac)}
+#om .win.hide{display:none}
+#om .wt{flex:none;padding:2px 10px;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#om .wb{flex:1;min-height:0;overflow:auto;padding:8px 12px 10px;user-select:text;-webkit-user-select:text}
+#om .wb:focus{outline:none}
+#om pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}
+#om .ln{display:flex;gap:.6ch}#om .ln input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--ac);padding:0}
+#om .g{color:var(--gr)}#om .b{color:var(--ac)}#om .p{color:var(--pu)}#om .r{color:var(--re)}#om .y{color:var(--ye)}#om .d{color:var(--dim)}
+#om .doc{line-height:1.7;max-width:70ch}
+#om .doc h1{font-size:14px;color:var(--ac);margin:4px 0 10px}#om .doc h1::before{content:"# ";color:var(--dim)}
+#om .doc h2{font-size:13px;color:var(--pu);margin:16px 0 4px}#om .doc h2::before{content:"## ";color:var(--dim)}
+#om .doc ul{list-style:none;margin:0;padding:0}#om .doc li{padding-left:2ch;text-indent:-2ch}#om .doc li::before{content:"- ";color:var(--ac)}
+#om .form label{display:grid;grid-template-columns:9ch 1fr;gap:1ch;align-items:center;margin:3px 0}
+#om .form label span{color:var(--dim)}
+#om .form input,#om .form textarea{background:none;border:0;border-bottom:1px solid var(--b2);color:var(--fg);font:inherit;padding:2px 0;outline:0;width:100%}
+#om .form input:focus,#om .form textarea:focus{border-color:var(--ac)}
+#om .form textarea{border:1px solid var(--b2);min-height:9em;resize:vertical;margin-top:8px;padding:6px}
+#om .keys{display:grid;grid-template-columns:auto 1fr;gap:2px 2ch}#om .keys kbd{font:inherit;color:var(--ac)}
+#om .menu{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(560px,92vw);background:var(--bg);border:2px solid var(--ac);box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:5}
+#om .menu[hidden]{display:none}
+#om .menu input{width:100%;background:none;border:0;border-bottom:1px solid var(--b2);color:var(--fg);font:15px/1 inherit;font-family:inherit;padding:12px 14px;outline:0}
+#om .menu ul{list-style:none;margin:0;padding:4px 0;max-height:46vh;overflow:auto}
+#om .menu li{display:flex;gap:1.5ch;padding:5px 14px;cursor:pointer;align-items:baseline}
+#om .menu li .k{margin-left:auto;color:var(--dim);font-size:11px}
+#om .menu li .i{width:2ch;color:var(--dim)}
+#om .menu li.sel{background:var(--b2)}#om .menu li.sel .i{color:var(--ac)}
+#om .menu .sw{display:inline-flex;gap:2px;margin-left:auto}#om .menu .sw i{width:12px;height:12px;display:inline-block}
+#om .vm{background:#000;color:#d0d0d0;padding:8px 10px}#om .vm .cur{background:var(--ac);color:#000}
+#om .boot{position:absolute;inset:0;z-index:9;background:#0b0b0f;color:#c0caf5;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:18px;overflow:hidden}
+#om .boot .ok{color:#9ece6a}
+#om .toast{position:absolute;right:14px;top:36px;z-index:6;background:var(--bg);border:2px solid var(--ac);padding:8px 12px;max-width:340px;font-size:12px}
+
+/* phones: no hints, bigger inputs so iOS does not zoom */
+@media (max-width:700px){#om .ombar .hint,#om .ombar .clk{display:none}#om{font-size:12.5px}#om input,#om textarea,#om .ln input,#om .menu input,#om .form input,#om .form textarea{font-size:16px!important}}

@@ -1,10 +1,15 @@
-# images and the lazily loaded desktop: cached by the browser, refreshed in the background
-/*.avif
+# How long browsers may keep each file. The page itself (/) is set in src/worker.js.
+
+# code: used straight from cache, refreshed in the background after a minute
+/css/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+/js/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+# images: a week, then refreshed in the background
+/img/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
-/*.webp
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
-/omarchy.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
-# pinned unkernel release: never changes
-/unkernel/*
+
+# a pinned third-party release: never changes
+/vendor/*
   Cache-Control: public, max-age=31536000, immutable

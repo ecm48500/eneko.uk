@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npx wrangler dev`. On Cloudflare, set each with `npx wrangler secret put NAME`.
+MAIL_TO=you@example.com
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

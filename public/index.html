@@ -8,214 +8,14 @@
 <meta name="theme-color" content="#245edb">
 <link rel="canonical" href="https://eneko.uk/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23000'/%3E%3Cpath d='M8 3v10M3 8h10' stroke='%23ffb000' stroke-width='1.5'/%3E%3C/svg%3E">
-<link rel="preload" href="/bliss-1000.avif" as="image" type="image/avif" media="(max-width:900px)" fetchpriority="high">
-<link rel="preload" href="/bliss.avif" as="image" type="image/avif" media="(min-width:901px)" fetchpriority="high">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
-body{font:11px/1.35 Tahoma,Verdana,"Segoe UI",sans-serif;color:#000;background:#245aa8;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
-button{font:inherit;color:inherit}
-a{color:inherit}
-:focus-visible{outline:1px dotted #000;outline-offset:1px}
-#desk{position:fixed;inset:0 0 30px 0;background:#3a6ea5 url(/bliss-1000.webp) 50% 100%/cover no-repeat;background-image:image-set(url(/bliss-1000.avif) type("image/avif"),url(/bliss-1000.webp) type("image/webp"));overflow:hidden;transition:filter .6s}
-@media (min-width:901px){#desk{background-image:url(/bliss.webp);background-image:image-set(url(/bliss.avif) type("image/avif"),url(/bliss.webp) type("image/webp"))}}
-#desk.gray{filter:grayscale(1) brightness(.85)}
-
-/* desktop icons */
-#icons{position:absolute;top:10px;left:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,78px);gap:4px 6px;height:calc(100% - 20px)}
-.ico{width:74px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 1px;background:none;border:0;cursor:default;text-decoration:none}
-.ico svg{width:32px;height:32px;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.35))}
-.ico span{color:#fff;text-align:center;text-shadow:1px 1px 1px #000;padding:0 2px;line-height:1.25}
-.ico.sel span{background:#0b61ff}.ico.sel svg{opacity:.75}
-
-/* windows */
-.win{position:absolute;display:flex;flex-direction:column;background:#ece9d8;border:3px solid #0831d9;border-top:0;border-radius:8px 8px 0 0;box-shadow:2px 3px 10px rgba(0,0,0,.45);min-width:240px}
-.win[hidden],.win.min{display:none}
-.tb{height:28px;flex:none;display:flex;align-items:center;gap:4px;padding:0 3px 0 6px;margin:0 -3px;border-radius:7px 7px 0 0;color:#fff;font:bold 13px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;touch-action:none;
-  background:linear-gradient(#0997ff,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7)}
-.win.off .tb{background:linear-gradient(#7697e7,#7e9ee3 3%,#94afe8 6%,#97b4e9 8%,#82a5e4 14%,#7c9fe2 17%,#7996de 25%,#7b99e1 56%,#82a9e9 81%,#80a5e7 89%,#7b96e1 94%,#7a93df 97%,#abbae3)}
-.win.off{border-color:#7a96df}
-.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
-.tb .t svg{width:16px;height:16px;flex:none}
-.tb button{width:21px;height:21px;flex:none;border:1px solid #fff;border-radius:3px;background:radial-gradient(circle at 90% 90%,#0054e9 0,#2263d5 55%,#4479e4 70%,#a3bbec 90%,#fff 100%);display:grid;place-items:center;cursor:pointer;padding:0}
-.tb button.x{background:radial-gradient(circle at 90% 90%,#cc4600 0,#dc6527 55%,#cd7546 70%,#ffccb2 90%,#fff 100%)}
-.tb button svg{width:11px;height:11px}
-.win.off .tb button{opacity:.75}
-.wb{flex:1;min-height:0;display:flex;flex-direction:column}
-.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
-
-/* PACS app */
-#w-pacs{left:110px;top:24px;width:min(820px,calc(100vw - 340px));height:calc(100% - 48px)}
-.ptools{flex:none;display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:3px 4px;background:linear-gradient(#3a3a3a,#262626);border-bottom:1px solid #000;color:#ddd}
-.ptools button,.ptools select{display:flex;align-items:center;gap:4px;height:26px;padding:0 7px;border:1px solid transparent;border-radius:2px;background:none;color:#ddd;cursor:pointer;font:11px Tahoma,sans-serif}
-.ptools select{background:#1c1c1c;border-color:#555;padding:0 3px}
-.ptools button:hover{border-color:#666;background:#444}
-.ptools button[aria-pressed=true]{border-color:#ffb000;background:#4a3a14;color:#fff}
-.ptools svg{width:16px;height:16px}
-.ptools .sep{width:1px;height:20px;background:#555;margin:0 4px}
-.vp{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
-.stage{position:absolute;inset:0;overflow:auto;cursor:crosshair;scrollbar-color:#444 #000}
-.stage:focus{outline:none}
-.stage.ms{cursor:cell}
-#hand{position:absolute;right:4%;top:50%;transform:translateY(-50%);height:min(92%,640px);width:auto;opacity:.035;pointer-events:none;mix-blend-mode:screen;filter:invert(1) contrast(1.25);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
-.txt{position:relative;max-width:40rem;margin:0 auto;padding:4.6rem 1.6rem 3.5rem;font:14px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d8d8d2;user-select:text;-webkit-user-select:text}
-.txt h1{font-size:1em;font-weight:600;margin-bottom:1.6rem}
-.txt h2{font-size:1em;font-weight:400;color:#77776f;margin:2.2rem 0 .5rem}
-.txt ul{list-style:none}
-.txt li{padding-left:2ch;text-indent:-2ch}.txt li+li{margin-top:.3rem}
-.txt li::before{content:"- ";color:#77776f}
-.txt a,.txt .lk{color:inherit;text-decoration:underline;text-decoration-color:#77776f;text-underline-offset:.2em;background:none;border:0;font:inherit;cursor:pointer}
-.txt a:hover,.txt .lk:hover{text-decoration-color:#ffb000}
-.txt p{margin-top:2.2rem}.txt .m{color:#77776f}
-.ov{position:absolute;z-index:2;font:10.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#ffb000;opacity:.9;pointer-events:none;white-space:pre;text-transform:uppercase;letter-spacing:.03em}
-.vp::before,.vp::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
-.vp::before{top:0;height:var(--ovt,60px);background:linear-gradient(#000 78%,rgba(0,0,0,0))}
-.vp::after{bottom:0;height:30px;background:linear-gradient(rgba(0,0,0,0),#000 45%)}
-.ov.tl{top:8px;left:10px}.ov.tr{top:8px;right:14px;text-align:right}.ov.bl{bottom:8px;left:10px}.ov.br{bottom:8px;right:14px;text-align:right}
-#cal{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#cal line{stroke:#ffb000;stroke-width:1.2}#cal circle{fill:#ffb000}#cal text{fill:#ffb000;font:11px ui-monospace,Menlo,monospace}
-.sbar{flex:none;display:flex;gap:2px;padding:2px;background:#ece9d8;border-top:1px solid #fff}
-.sbar span{padding:1px 6px;border:1px solid;border-color:#a0a0a0 #fff #fff #a0a0a0;white-space:nowrap;overflow:hidden}
-.sbar span:first-child{flex:1}
-
-/* mail app */
-#w-mail{left:calc(50% - 120px);top:70px;width:min(520px,calc(100vw - 20px));height:min(470px,calc(100% - 90px))}
-.mtools{flex:none;display:flex;gap:2px;padding:3px;border-bottom:1px solid #aca899}
-.xbtn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;padding:3px 6px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer}
-.xbtn:hover{border-color:#cecece;background:linear-gradient(#fff,#ecebe6)}
-.xbtn:disabled{opacity:.5;cursor:default}
-.xbtn svg{width:24px;height:24px}
-.mf{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:6px}
-.mf label{display:flex;align-items:center;gap:6px}
-.mf label b{font-weight:400;width:52px;text-align:right;flex:none}
-.mf input,.mf textarea{flex:1;font:12px Tahoma,Verdana,sans-serif;padding:3px 4px;border:1px solid #7f9db9;background:#fff;min-width:0;user-select:text;-webkit-user-select:text}
-.mf .to{flex:1;padding:3px 4px;border:1px solid #c3c3c3;background:#f4f3ee;color:#333}
-.mf textarea{flex:1;resize:none;margin-top:4px;line-height:1.45}
-.mf .hp{position:absolute;left:-9999px}
-#mst{min-height:1.3em;color:#333}
-
-/* plain windows (papers, bin, readme) */
-.pane{flex:1;min-height:0;overflow:auto;background:#fff;margin:0 2px 2px;border:1px solid #7f9db9;padding:8px;user-select:text;-webkit-user-select:text}
-.pane.np{font:12px/1.5 "Lucida Console",ui-monospace,Menlo,monospace;white-space:pre-wrap}
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;gap:10px}
-.files a,.files div{display:flex;gap:6px;align-items:flex-start;text-decoration:none;color:#000;padding:2px}
-.files a:hover span{text-decoration:underline;color:#0b61ff}
-.files svg{width:32px;height:32px;flex:none}
-.files small{color:#666}
-.addr{flex:none;display:flex;align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid #aca899}
-.addr span{flex:1;background:#fff;border:1px solid #7f9db9;padding:1px 4px}
-#w-papers{left:calc(50% - 60px);top:120px;width:min(440px,calc(100vw - 20px));height:260px}
-#w-bin{left:calc(50% + 10px);top:170px;width:min(380px,calc(100vw - 20px));height:220px}
-#w-readme{left:160px;top:90px;width:min(520px,calc(100vw - 20px));height:min(400px,calc(100% - 110px))}
-
-/* helper */
-#buddy{position:absolute;right:18px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-#buddy>*{pointer-events:auto}
-#bub{position:relative;max-width:250px;background:#ffffe1;border:1px solid #000;border-radius:8px;padding:9px 18px 8px 10px;box-shadow:2px 2px 4px rgba(0,0,0,.35);margin-right:26px}
-#bub[hidden]{display:none}
-#bub::after{content:"";position:absolute;right:26px;bottom:-8px;width:14px;height:14px;background:#ffffe1;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg)}
-#bub p{font-size:11.5px;line-height:1.4}
-#bub .opts{display:flex;flex-direction:column;gap:3px;margin-top:7px}
-#bub .opts:empty{display:none}
-#bub .opts button{text-align:left;background:none;border:0;cursor:pointer;display:flex;gap:5px;align-items:baseline;padding:1px 0}
-#bub .opts button::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd1ff,#1d64d8)}
-#bub .opts button:hover{color:#0b61ff;text-decoration:underline}
-#bub .cl{position:absolute;top:3px;right:5px;border:0;background:none;cursor:pointer;font-size:11px;color:#666}
-#bal{position:fixed;right:6px;bottom:38px;z-index:60;width:250px;background:#ffffe1;border:1px solid #000;border-radius:7px;padding:7px 22px 8px 9px;box-shadow:2px 2px 4px rgba(0,0,0,.35)}
-#bal b{display:block;margin-bottom:3px}
-#bal:after{content:"";position:absolute;right:34px;bottom:-9px;border:9px solid transparent;border-top-color:#000;border-bottom:0}
-#bal button{position:absolute;top:3px;right:5px;border:0;background:none;cursor:pointer}
-#bal[hidden]{display:none}
-#rt{width:70px;height:175px;background:none;border:0;padding:0;cursor:pointer;animation:bob 3.4s ease-in-out infinite;will-change:transform}
-#hnd{display:block;width:100%;height:100%;transform-origin:50% 100%}
-#hnd svg{display:block;width:100%;height:100%;overflow:visible}
-#rt.wave #hnd{animation:wave .45s ease-in-out 4 alternate}
-#lids{opacity:0}#rt.blink #lids{opacity:1}#rt.blink #p1,#rt.blink #p2{opacity:0}
-@keyframes bob{50%{transform:translateY(-4px)}}
-@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-
-/* taskbar */
-#task{position:fixed;left:0;right:0;bottom:0;height:30px;display:flex;align-items:stretch;z-index:9500;
-  background:linear-gradient(#1f2f86 0,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
-#startb{display:flex;align-items:center;gap:5px;padding:0 20px 2px 9px;border:0;border-radius:0 10px 10px 0;color:#fff;font:italic bold 17px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 1px #1a3a10;cursor:pointer;box-shadow:inset -2px 0 3px rgba(0,0,0,.25);
-  background:radial-gradient(circle at 20% 10%,#5fd35f 0,#3fae3f 35%,#2f8f2f 75%,#256f25 100%)}
-#startb svg{width:20px;height:20px}
-#startb[aria-expanded=true]{filter:brightness(.85)}
-#tasks{flex:1;display:flex;gap:3px;padding:2px 6px;min-width:0}
-#tasks button{flex:0 1 165px;min-width:0;display:flex;align-items:center;gap:5px;padding:0 8px;border:1px solid #0d3ba3;border-radius:3px;color:#fff;cursor:pointer;background:#3c81f3;box-shadow:inset 1px 1px 0 rgba(255,255,255,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tasks button.on{background:#1e52b7;box-shadow:inset 1px 1px 2px rgba(0,0,0,.4)}
-#tasks button svg{width:16px;height:16px;flex:none}
-#tray{display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;color:#fff;border-left:1px solid #1042af;background:linear-gradient(#0c59b9,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9)}
-#tray svg{width:15px;height:15px}
-#tray button{background:none;border:0;padding:0;cursor:pointer;display:grid}
-#ql{display:flex;align-items:center;gap:1px;padding:0 6px;border-right:1px solid #1a3fa0;box-shadow:1px 0 0 #5a8be8}
-#ql button{width:24px;height:24px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:3px;cursor:pointer}
-#ql button:hover{border-color:#8fb3f0;background:rgba(255,255,255,.12)}
-#ql svg{width:18px;height:18px}
-
-/* start menu */
-#sm{position:fixed;left:0;bottom:30px;z-index:9600;width:300px;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:2px -2px 10px rgba(0,0,0,.45);border:1px solid #0831d9;background:#fff}
-#sm[hidden]{display:none}
-.smh{display:flex;align-items:center;gap:8px;padding:8px;color:#fff;font:bold 14px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;background:linear-gradient(#1868ce,#0e60cb 12%,#0e60cb 20%,#1164cf 32%,#1667cf 33%,#1b6cd3 47%,#1e70d9 54%,#2476dc 60%,#297ae0 65%,#3482e3 77%,#3786e5 79%,#428ee9 90%,#4791eb)}
-.smh img{width:40px;height:40px;object-fit:cover;object-position:50% 25%;border:2px solid #fff;border-radius:4px;background:#000}
-.smb{display:flex}
-.smb>div{flex:1;padding:6px 3px;display:flex;flex-direction:column;gap:1px}
-.smb>div+div{background:#d3e5fa;border-left:1px solid #95bdee}
-.smb a,.smb button{display:flex;align-items:center;gap:7px;padding:4px 6px;border:0;background:none;text-align:left;text-decoration:none;color:#000;cursor:pointer;font-size:11px}
-.smb a:hover,.smb button:hover{background:#316ac5;color:#fff}
-.smb svg{width:24px;height:24px;flex:none}
-.smb b{display:block}
-.smf{display:flex;justify-content:flex-end;gap:10px;padding:6px 8px;background:linear-gradient(#4282d6,#3b85e0 3%,#418ae3 5%,#418ae3 17%,#3c87e2 21%,#3786e4 26%,#3482e3 29%,#2e7ee1 39%,#2374df 49%,#2072db 57%,#196edb 62%,#176bd8 72%,#1468d9 75%,#1165d8 83%,#0f61d2 88%)}
-.smf button{display:flex;align-items:center;gap:5px;border:0;background:none;color:#fff;cursor:pointer;padding:2px 4px}
-.smf button:hover{background:rgba(255,255,255,.15)}
-.smf svg{width:22px;height:22px}
-
-#tod{position:fixed;z-index:99990;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,94vw);border-radius:6px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.6);font-size:11.5px}
-#tod[hidden],#boot[hidden],#sb[hidden]{display:none}
-.todh{padding:12px 14px;color:#fff;font:16px "Trebuchet MS",Tahoma,sans-serif;background:#00309c;border-bottom:2px solid #f2a21a}
-.todb{display:flex;justify-content:space-around;padding:22px 10px 14px;background:linear-gradient(#5a7edc,#3c65d0)}
-.todb button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;font-size:11.5px}
-.todb i{width:34px;height:34px;display:grid;place-items:center;border-radius:5px;border:1px solid #fff;font:bold 18px/1 sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle at 30% 25%,#fff8 0,var(--c) 45%,#0004 140%);box-shadow:1px 1px 2px #0006}
-.todb button:hover i{filter:brightness(1.15)}
-.todj{padding:10px 14px 12px;color:#fff;line-height:1.45;background:#3c65d0}
-.todj button{display:block;margin-top:8px;background:#1a1b26;color:#7aa2f7;border:1px solid #7aa2f7;font:11px ui-monospace,Menlo,monospace;padding:5px 8px;cursor:pointer}
-.todj button:hover{background:#7aa2f7;color:#1a1b26}
-.todf{display:flex;justify-content:flex-end;padding:8px 12px;background:#00309c}
-.todf button{background:#ece9d8;border:1px solid #003c74;border-radius:3px;padding:3px 14px;cursor:pointer;font-size:11px}
-#boot{position:fixed;inset:0;z-index:99998;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:#fff}
-.bw{font:italic bold 44px "Trebuchet MS",Tahoma,sans-serif;letter-spacing:-.5px}
-.bw sup{font:normal 13px Tahoma,sans-serif;color:#f2a21a;margin-left:4px;letter-spacing:0}
-.bar{width:150px;height:16px;border:1px solid #b2b2b2;border-radius:4px;padding:2px;overflow:hidden;position:relative}
-.bar span{position:absolute;top:2px;width:9px;height:10px;border-radius:1px;background:linear-gradient(#2838c7,#3b5bff 50%,#2838c7);animation:run 1.6s linear infinite}
-.bar span:nth-child(2){animation-delay:.12s}.bar span:nth-child(3){animation-delay:.24s}
-@keyframes run{from{left:-30px}to{left:160px}}
-.bc{position:absolute;bottom:22px;font-size:11px;color:#777}
-#sb{position:fixed;inset:0;z-index:99997;background:#000;cursor:pointer}
-#off{position:fixed;inset:0;z-index:99999;background:#000;display:grid;place-items:center;color:#e8a33c;font:18px/1.5 ui-monospace,Menlo,monospace;text-align:center;cursor:pointer}
-#off[hidden]{display:none}
-
-@media (max-width:700px){
-  #icons{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;width:calc(100% - 16px);height:auto}
-  .ico{width:auto}
-  /* phone: windows open as sheets above the desktop; PACS starts maximised */
-  #desk .win:not(.max){left:6px!important;top:auto!important;bottom:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 156px)!important}
-  #desk .win.max{border-width:0}#desk .win.max .tb{border-radius:0;margin:0}
-  #desk input,#desk textarea,#desk select{font-size:16px!important}
-  #tasks button{flex-basis:110px}
-  #tray .clk,#ql{display:none}
-  .ov .x{display:none}
-  #rt{width:34px;height:85px}
-  #buddy{right:12px;bottom:auto;top:66px;flex-direction:column-reverse}
-  #bub{margin-right:4px;max-width:min(300px,calc(100vw - 32px))}#bub::after{bottom:auto;top:-8px;right:12px;border-width:1px 0 0 1px}
-  .txt{padding-top:3.4rem;padding-bottom:3rem;font-size:13px}
-  .vp{--ovt:46px}
-}
-@media (prefers-reduced-motion:reduce){#rt{animation:none}}
-</style>
+<link rel="preload" href="/img/bliss-1000.avif" as="image" type="image/avif" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" href="/img/bliss.avif" as="image" type="image/avif" media="(min-width:901px)" fetchpriority="high">
+<link rel="stylesheet" href="/css/xp.css">
+<script type="module" src="/js/main.js"></script>
 </head>
 <body>
 <!--
-  hand-written. no framework, no build, no trackers.
+  hand-written. no framework, no build, no trackers. source: https://github.com/ecm48500/eneko.uk
   the hand in the viewer is Röntgen's X-ray of Albert von Kölliker's hand, 23 January 1896. public domain.
   pacs keys (viewer focused): 1-4 presets · i invert · m measure · w window/level · esc reset
   plain text: curl eneko.uk
@@ -244,7 +44,8 @@ a{color:inherit}
   </nav>
 
   <!-- PACS viewer -->
-  <section class="win" id="w-pacs" data-title="PACS Viewer" data-caption="PACS Viewer — CORNEJO MERODIO^ENEKO" data-icon="i-pacs" aria-label="PACS Viewer">
+  <section class="win" id="w-pacs" aria-label="PACS Viewer">
+    <header class="tb"><svg><use href="#i-pacs"/></svg><h2>PACS Viewer — CORNEJO MERODIO^ENEKO</h2><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize"></button><button class="close" aria-label="Close"></button></header>
     <div class="wb">
       <div class="ptools" role="toolbar" aria-label="viewer tools">
         <button id="t-wl" aria-pressed="true" title="Window/level: drag on the image to change brightness and contrast"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>W/L</button>
@@ -264,7 +65,7 @@ MOD: DX  AACHEN, DE</span></div>
         <div class="ov br"><span id="pn">SOFT TISSUE</span></div>
         <svg id="cal"></svg>
         <div class="stage" id="stage" tabindex="0" aria-label="image">
-          <img id="hand" src="/rontgen-1896.webp" alt="" width="380" height="595" decoding="async">
+          <img id="hand" src="/img/rontgen-1896.webp" alt="" width="380" height="595" decoding="async">
           <div class="txt" id="txt">
             <h1>eneko cornejo merodio</h1>
             <ul>
@@ -289,7 +90,8 @@ MOD: DX  AACHEN, DE</span></div>
   </section>
 
   <!-- Mail -->
-  <section class="win" id="w-mail" data-title="New Message" data-icon="i-mail" aria-label="New Message" hidden>
+  <section class="win" id="w-mail" aria-label="New Message" hidden>
+    <header class="tb"><svg><use href="#i-mail"/></svg><h2>New Message</h2><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize"></button><button class="close" aria-label="Close"></button></header>
     <form class="wb" id="mform" novalidate>
       <div class="mtools"><button class="xbtn" id="msend" type="submit"><svg><use href="#i-mail"/></svg>Send</button></div>
       <div class="mf">
@@ -306,7 +108,8 @@ MOD: DX  AACHEN, DE</span></div>
   </section>
 
   <!-- Papers -->
-  <section class="win" id="w-papers" data-title="Papers" data-icon="i-folder" aria-label="Papers" hidden>
+  <section class="win" id="w-papers" aria-label="Papers" hidden>
+    <header class="tb"><svg><use href="#i-folder"/></svg><h2>Papers</h2><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize"></button><button class="close" aria-label="Close"></button></header>
     <div class="wb">
       <div class="addr">Address <span>C:\Eneko\Papers</span></div>
       <div class="pane files">
@@ -317,7 +120,8 @@ MOD: DX  AACHEN, DE</span></div>
   </section>
 
   <!-- Recycle bin -->
-  <section class="win" id="w-bin" data-title="Recycle Bin" data-icon="i-bin" aria-label="Recycle Bin" hidden>
+  <section class="win" id="w-bin" aria-label="Recycle Bin" hidden>
+    <header class="tb"><svg><use href="#i-bin"/></svg><h2>Recycle Bin</h2><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize"></button><button class="close" aria-label="Close"></button></header>
     <div class="wb"><div class="pane files">
       <div><svg><use href="#i-folder"/></svg><span>linkedin_posts<br><small>0 items</small></span></div>
       <div><svg><use href="#i-doc"/></svg><span>cv_final_v7_FINAL.doc<br><small>23 KB</small></span></div>
@@ -325,7 +129,8 @@ MOD: DX  AACHEN, DE</span></div>
   </section>
 
   <!-- readme -->
-  <section class="win" id="w-readme" data-title="readme.txt - Notepad" data-icon="i-doc" aria-label="readme.txt" hidden>
+  <section class="win" id="w-readme" aria-label="readme.txt" hidden>
+    <header class="tb"><svg><use href="#i-doc"/></svg><h2>readme.txt - Notepad</h2><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize"></button><button class="close" aria-label="Close"></button></header>
     <div class="wb"><div class="pane np">PACS Viewer: where radiologists read images.
 Drag on the image to change brightness and contrast
 (window/level), try the Lung or Bone preset, measure
@@ -334,7 +139,7 @@ things. Something old is hiding in there.
 Mail Eneko: goes straight to my inbox. My address
 isn't on this page on purpose.
 
-One HTML file, no frameworks, no trackers.
+Hand-written, no frameworks, no trackers.
 Wallpaper: "Bliss", Charles O'Rear, 1996.
 Plain text: curl eneko.uk</div></div>
   </section>
@@ -378,7 +183,7 @@ Plain text: curl eneko.uk</div></div>
 </div>
 
 <div id="sm" hidden>
-  <div class="smh"><img src="/rontgen-1896.webp" alt="" width="40" height="40" decoding="async">eneko</div>
+  <div class="smh"><img src="/img/rontgen-1896.webp" alt="" width="40" height="40" decoding="async">eneko</div>
   <div class="smb">
     <div>
       <button data-open="w-pacs"><svg><use href="#i-pacs"/></svg><span><b>PACS Viewer</b>who I am, as an image</span></button>
@@ -421,562 +226,5 @@ Plain text: curl eneko.uk</div></div>
 <div id="sb" hidden></div>
 <div id="bal" role="status" hidden><button aria-label="Close">×</button><b></b><span></span></div>
 <div id="off" hidden>It's now safe to turn off<br>your computer.<br><br><small style="color:#777;font-size:12px">(click to turn it back on)</small></div>
-
-<script>
-(() => {
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-const isPhone = () => matchMedia("(max-width:700px)").matches;
-const desk = $("#desk");
-
-/* ---------- windows ---------- */
-const BUTTONS = {
-  min: ["Minimize", '<path d="M2 9h5" stroke="#fff" stroke-width="2.4"/>'],
-  max: ["Maximize", '<rect x="1.5" y="1.5" width="8" height="8" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M1.5 2.5h8" stroke="#fff" stroke-width="2"/>'],
-  close: ["Close", '<path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2"/>'],
-};
-const wins = $$(".win");
-let z = 20;
-
-// every window gets the same XP title bar, built from its data-title, data-caption and data-icon
-for (const w of wins) {
-  const buttons = Object.entries(BUTTONS).map(([action, [label, svg]]) =>
-    `<button data-a="${action}" class="${action === "close" ? "x" : ""}" aria-label="${label}"><svg viewBox="0 0 11 11">${svg}</svg></button>`);
-  w.insertAdjacentHTML("afterbegin",
-    `<header class="tb"><span class="t"><svg><use href="#${w.dataset.icon}"/></svg>${w.dataset.caption || w.dataset.title}</span>${buttons.join("")}</header>`);
-}
-
-const topWindow = () => wins
-  .filter((w) => !w.hidden && !w.classList.contains("min"))
-  .sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
-
-function raise(w) {
-  w.style.zIndex = ++z;
-  for (const other of wins) other.classList.toggle("off", other !== w);
-  renderTaskbar();
-}
-
-function open(id) {
-  const w = $("#" + id);
-  w.hidden = false;
-  w.classList.remove("min");
-  raise(w);
-  closeStart();
-  if (id === "w-mail") mailOpened();
-  if (id === "w-pacs") $("#stage").focus({ preventScroll: true });
-}
-
-function hide(w, how) {
-  if (how === "close") w.hidden = true;
-  else w.classList.add("min");
-  const next = topWindow();
-  if (next) raise(next);
-  else renderTaskbar();
-}
-
-function renderTaskbar() {
-  const bar = $("#tasks");
-  const active = topWindow();
-  bar.innerHTML = "";
-  for (const w of wins.filter((w) => !w.hidden)) {
-    const b = document.createElement("button");
-    b.className = w === active ? "on" : "";
-    b.innerHTML = `<svg><use href="#${w.dataset.icon}"/></svg>`;
-    b.append(w.dataset.title);
-    b.onclick = () => {
-      if (w === topWindow()) return hide(w, "min");
-      w.classList.remove("min");
-      raise(w);
-    };
-    bar.append(b);
-  }
-}
-
-for (const w of wins) {
-  const titleBar = w.querySelector(".tb");
-  w.addEventListener("pointerdown", () => { if (w !== topWindow()) raise(w); }, true);
-  for (const b of titleBar.querySelectorAll("button")) {
-    b.onclick = (e) => {
-      e.stopPropagation();
-      if (b.dataset.a === "max") w.classList.toggle("max");
-      else hide(w, b.dataset.a);
-    };
-  }
-  titleBar.ondblclick = (e) => { if (!e.target.closest("button")) w.classList.toggle("max"); };
-  titleBar.addEventListener("pointerdown", (e) => dragWindow(e, w, titleBar));
-}
-
-// move a window by its title bar (not on phones, not when maximised)
-function dragWindow(e, w, titleBar) {
-  if (e.button || e.target.closest("button") || isPhone() || w.classList.contains("max")) return;
-  const box = w.getBoundingClientRect();
-  const area = desk.getBoundingClientRect();
-  const dx = e.clientX - box.left;
-  const dy = e.clientY - box.top;
-  const move = (e) => {
-    w.style.left = clamp(e.clientX - dx - area.left, 80 - box.width, area.width - 80) + "px";
-    w.style.top = clamp(e.clientY - dy - area.top, 0, area.height - 28) + "px";
-  };
-  const stop = () => {
-    titleBar.removeEventListener("pointermove", move);
-    titleBar.removeEventListener("pointerup", stop);
-  };
-  titleBar.setPointerCapture(e.pointerId);
-  titleBar.addEventListener("pointermove", move);
-  titleBar.addEventListener("pointerup", stop);
-}
-
-/* ---------- desktop icons: click selects, double-click opens, a tap opens on touch screens ---------- */
-const isTap = (e) => e.pointerType === "touch" || isPhone() || e.detail === 0;
-const icons = $$(".ico");
-for (const icon of icons) {
-  icon.addEventListener("click", (e) => {
-    for (const other of icons) other.classList.toggle("sel", other === icon);
-    if (icon.tagName === "A" && !isTap(e)) e.preventDefault();
-    if (icon.dataset.open && isTap(e)) open(icon.dataset.open);
-  });
-  icon.addEventListener("dblclick", () => {
-    if (icon.dataset.open) open(icon.dataset.open);
-    else window.open(icon.href, "_blank", "noopener");
-  });
-}
-desk.addEventListener("pointerdown", (e) => {
-  if (e.target === desk || e.target.id === "icons") for (const icon of icons) icon.classList.remove("sel");
-  if (!e.target.closest("#sm")) closeStart();
-});
-for (const b of $$("[data-open]:not(.ico)")) b.onclick = () => open(b.dataset.open);
-
-/* ---------- start menu ---------- */
-const startMenu = $("#sm");
-const startButton = $("#startb");
-function closeStart() {
-  startMenu.hidden = true;
-  startButton.setAttribute("aria-expanded", "false");
-}
-startButton.onclick = (e) => {
-  e.stopPropagation();
-  startMenu.hidden = !startMenu.hidden;
-  startButton.setAttribute("aria-expanded", String(!startMenu.hidden));
-};
-
-/* ---------- sounds: original synth chimes, nothing sampled ---------- */
-const CHIMES = { // [frequency Hz, start s, length s]
-  on: [[311.1, 0, 2.6], [466.2, .14, 2.4], [622.3, .3, 2.2], [784, .5, 2.2], [932.3, .78, 2.6], [1244.5, .82, 1.6]],
-  off: [[932.3, 0, 1.2], [784, .2, 1.2], [622.3, .42, 1.3], [466.2, .66, 1.9]],
-  ding: [[1046.5, 0, .7], [1568, .09, .9]],
-};
-let audio = null;
-let muted = localStorage.getItem("muted") === "1";
-
-function showVolume() {
-  $("#volw").style.display = muted ? "none" : "";
-  $("#volx").style.display = muted ? "" : "none";
-}
-showVolume();
-$("#vol").onclick = () => {
-  muted = !muted;
-  localStorage.setItem("muted", muted ? "1" : "0");
-  showVolume();
-  if (!muted) chime("ding");
-};
-
-function chime(kind) {
-  if (muted) return;
-  try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume();
-    const t0 = audio.currentTime + .03;
-    // everything goes through a soft echo: out -> delay <-> feedback
-    const out = audio.createGain();
-    const echo = audio.createDelay();
-    const feedback = audio.createGain();
-    out.gain.value = .16;
-    echo.delayTime.value = .23;
-    feedback.gain.value = .32;
-    out.connect(audio.destination);
-    out.connect(echo);
-    echo.connect(feedback);
-    feedback.connect(echo);
-    echo.connect(audio.destination);
-    for (const [freq, start, length] of CHIMES[kind]) {
-      // each note is a sine plus a quiet triangle an octave up
-      for (const [type, multiple, volume] of [["sine", 1, 1], ["triangle", 2.003, .18]]) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.type = type;
-        osc.frequency.value = freq * multiple;
-        gain.gain.setValueAtTime(0, t0 + start);
-        gain.gain.linearRampToValueAtTime(volume, t0 + start + .03);
-        gain.gain.exponentialRampToValueAtTime(.0001, t0 + start + length);
-        osc.connect(gain);
-        gain.connect(out);
-        osc.start(t0 + start);
-        osc.stop(t0 + start + length + .05);
-      }
-    }
-  } catch {} // no audio is fine
-}
-
-// Cloudflare's always-pass test key locally, the real one on eneko.uk
-const TURNSTILE_KEY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "1x00000000000000000000AA" : "0x4AAAAAAGkz29TekBsQVdJV";
-window.ENEKO = { chime, tsKey: TURNSTILE_KEY }; // shared with omarchy.js
-
-/* ---------- turn off computer ---------- */
-const dialog = $("#tod");
-$("#shut").onclick = () => {
-  closeStart();
-  desk.classList.add("gray");
-  dialog.hidden = false;
-  prefetchOmarchy();
-};
-dialog.onclick = (e) => {
-  const choice = e.target.closest("button")?.dataset.k;
-  if (!choice) return;
-  dialog.hidden = true;
-  desk.classList.remove("gray");
-  if (choice === "standby") $("#sb").hidden = false;
-  if (choice !== "cancel" && choice !== "standby") chime("off");
-  if (choice === "off") setTimeout(() => { $("#off").hidden = false; }, 900);
-  if (choice === "restart") setTimeout(() => boot("Welcome back."), 900);
-  if (choice === "omarchy") goOmarchy();
-};
-$("#sb").onclick = () => { $("#sb").hidden = true; };
-$("#off").onclick = () => {
-  $("#off").hidden = true;
-  boot("Welcome back.");
-};
-
-function boot(greeting) {
-  $("#boot").hidden = false;
-  setTimeout(() => {
-    $("#boot").hidden = true;
-    chime("on");
-    say(greeting);
-  }, 1500);
-}
-
-// the Omarchy desktop lives in omarchy.js and loads only when asked for
-function prefetchOmarchy() {
-  if ($('link[href="/omarchy.js"]')) return;
-  document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: "/omarchy.js" }));
-}
-function goOmarchy() {
-  if (window.startOmarchy) return window.startOmarchy();
-  if ($('script[src="/omarchy.js"]')) return;
-  const script = Object.assign(document.createElement("script"), { src: "/omarchy.js" });
-  script.onload = () => window.startOmarchy();
-  document.head.append(script);
-}
-window.backToXP = () => boot("Welcome back to 2004.");
-
-/* ---------- clock (double-click it to clock in and out) ---------- */
-const time = (date, hour = "numeric") => date.toLocaleTimeString([], { hour, minute: "2-digit" });
-const tick = () => { $("#clk").textContent = time(new Date()); };
-tick();
-setInterval(tick, 15000);
-
-let clockedInAt = null;
-$("#clk").ondblclick = () => {
-  const now = new Date();
-  if (!clockedInAt) {
-    clockedInAt = now;
-    balloon(`Clocked in · ${time(now, "2-digit")}`, "Registro de jornada saved. Double-click again to clock out.");
-  } else {
-    const minutes = Math.max(1, Math.round((now - clockedInAt) / 60000));
-    balloon(`Clocked out · ${time(now, "2-digit")}`, `You spent ${minutes} min on Eneko. Logged, approved, no paperwork.`);
-    clockedInAt = null;
-  }
-};
-
-// XP notification balloon above the tray
-const note = $("#bal");
-let noteTimer;
-note.querySelector("button").onclick = () => { note.hidden = true; };
-function balloon(title, text) {
-  note.querySelector("b").textContent = title;
-  note.querySelector("span").textContent = text;
-  note.hidden = false;
-  clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => { note.hidden = true; }, 7000);
-}
-
-/* ---------- PACS viewer ---------- */
-// window/level is done with CSS filters: wider window = less contrast, higher level = darker
-const PRESETS = [[400, 40, "SOFT TISSUE"], [1500, -600, "LUNG"], [2000, 500, "BONE"], [80, 40, "BRAIN"]];
-const MM_PER_PX = .2646; // one CSS pixel at 96 dpi
-const stage = $("#stage");
-const viewport = $(".vp");
-const calipers = $("#cal");
-let width = 400;
-let level = 40;
-let inverted = false;
-let tool = "wl"; // "wl" window/level or "ms" measure
-let drag = null;
-let handFound = false;
-$("#dt").textContent = new Date().toISOString().slice(0, 10).replaceAll("-", "");
-
-function draw(name = "CUSTOM") {
-  $("#w").textContent = width;
-  $("#l").textContent = level;
-  $("#pn").textContent = name;
-  $("#txt").style.filter = `contrast(${(400 / width).toFixed(2)}) brightness(${Math.max(.15, 1 + (40 - level) / 1000).toFixed(2)})`;
-  viewport.style.filter = inverted ? "invert(1)" : "";
-  // the 1896 hand shows through as the window widens or the level drops
-  const reveal = clamp((width - 400) / 1600 + (40 - level) / 1400, 0, .55);
-  $("#hand").style.opacity = (.035 + reveal).toFixed(3);
-  if (reveal > .3 && !handFound) {
-    handFound = true;
-    setTimeout(() => say("You found it: Röntgen's X-ray of Albert von Kölliker's hand, January 1896. One of the first ever taken."), 400);
-  }
-}
-
-function preset(i) {
-  [width, level] = PRESETS[i];
-  $("#t-pre").value = i;
-  draw(PRESETS[i][2]);
-}
-
-function setTool(t) {
-  tool = t;
-  $("#t-wl").setAttribute("aria-pressed", t === "wl");
-  $("#t-ms").setAttribute("aria-pressed", t === "ms");
-  stage.classList.toggle("ms", t === "ms");
-  stage.style.touchAction = t === "ms" ? "none" : "";
-  status(t === "ms" ? "Measure: drag to draw a distance" : "Window/level: drag to change brightness and contrast");
-}
-
-function setInverted(on) {
-  inverted = on;
-  $("#t-inv").setAttribute("aria-pressed", String(on));
-  draw($("#pn").textContent);
-}
-
-function reset() {
-  preset(0);
-  setInverted(false);
-  setTool("wl");
-  calipers.innerHTML = "";
-  status("Ready");
-}
-
-function status(text) { $("#st").textContent = text; }
-
-$("#t-wl").onclick = () => setTool("wl");
-$("#t-ms").onclick = () => setTool(tool === "ms" ? "wl" : "ms");
-$("#t-inv").onclick = () => setInverted(!inverted);
-$("#t-rs").onclick = reset;
-$("#t-pre").onchange = (e) => {
-  preset(+e.target.value);
-  if (+e.target.value && !handFound) tipOnce("pre", "That's a window preset. Radiologists use them to look at lung, bone or brain in the same scan.");
-};
-
-// dragging: window/level with a mouse, or measure (Measure tool, or shift-drag). On touch a drag scrolls.
-stage.addEventListener("pointerdown", (e) => {
-  if (e.button || e.target.closest("a,button")) return;
-  const measuring = tool === "ms" || e.shiftKey;
-  if (!measuring && e.pointerType !== "mouse") return;
-  drag = { kind: measuring ? "ms" : "wl", x: e.clientX, y: e.clientY, width, level };
-  if (measuring) calipers.innerHTML = "";
-  stage.setPointerCapture(e.pointerId);
-  e.preventDefault();
-});
-
-stage.addEventListener("pointermove", (e) => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x;
-  const dy = e.clientY - drag.y;
-  if (drag.kind === "ms") return drawCaliper(drag.x, drag.y, e.clientX, e.clientY, Math.hypot(dx, dy) * MM_PER_PX);
-  width = clamp(Math.round(drag.width + dx * 3), 10, 3000);
-  level = clamp(Math.round(drag.level + dy * 3), -1000, 1000);
-  $("#t-pre").value = "";
-  draw();
-});
-
-stage.addEventListener("pointerup", () => {
-  if (drag?.kind === "wl") tipOnce("wl", "That's called windowing. Wider window, lower level… keep going.");
-  if (drag?.kind === "ms") tipOnce("ms", "Measured. Radiologists do this all day.");
-  drag = null;
-});
-
-function drawCaliper(x1, y1, x2, y2, mm) {
-  const r = viewport.getBoundingClientRect();
-  const [a, b, c, d] = [x1 - r.left, y1 - r.top, x2 - r.left, y2 - r.top];
-  calipers.innerHTML = `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`
-    + `<circle cx="${a}" cy="${b}" r="2.5"/><circle cx="${c}" cy="${d}" r="2.5"/>`
-    + `<text x="${c + 10}" y="${d - 10}">${mm.toFixed(1)} mm</text>`;
-}
-
-// keys while the viewer has focus: 1-4 presets, i invert, m measure, w window/level, esc reset
-stage.addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (["1", "2", "3", "4"].includes(k)) preset(+k - 1);
-  else if (k === "i") setInverted(!inverted);
-  else if (k === "m") setTool("ms");
-  else if (k === "w") setTool("wl");
-  else if (k === "escape") reset();
-});
-
-// "IM: 3/8": scrolling the page is scrolling through slices
-function slice() {
-  const h = stage.clientHeight;
-  const H = stage.scrollHeight;
-  const total = Math.max(1, Math.ceil(H / h * 8));
-  $("#n").textContent = total;
-  $("#im").textContent = 1 + Math.round(stage.scrollTop / Math.max(1, H - h) * (total - 1));
-}
-stage.addEventListener("scroll", slice, { passive: true });
-addEventListener("resize", slice);
-
-/* ---------- Mail: posts to /api/send, a Turnstile check keeps bots out ---------- */
-let turnstileId = null;
-
-function loadTurnstile() {
-  if (window.onTurnstile) return;
-  window.onTurnstile = () => {
-    turnstileId = turnstile.render("#ts", { sitekey: TURNSTILE_KEY, size: "flexible", appearance: "interaction-only" });
-  };
-  const script = Object.assign(document.createElement("script"), {
-    src: "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile",
-    async: true,
-  });
-  document.head.append(script);
-}
-
-function mailOpened() {
-  setTimeout(() => $("#mform [name=from]").focus(), 50);
-  loadTurnstile();
-}
-
-// start loading the check as soon as someone reaches for Mail
-for (const type of ["pointerover", "touchstart", "focusin"]) {
-  document.addEventListener(type, (e) => {
-    if (e.target.closest?.("[data-open=w-mail]")) loadTurnstile();
-  }, { passive: true });
-}
-
-$("#mform").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const form = e.target;
-  const msg = $("#mst");
-  const send = $("#msend");
-  if (!form.from.value || !form.from.checkValidity() || !form.body.value.trim()) {
-    msg.textContent = "Add your email and a message.";
-    return;
-  }
-  send.disabled = true;
-  msg.textContent = "Sending…";
-  try {
-    const res = await fetch("/api/send", { method: "POST", body: new FormData(form) });
-    const reply = await res.json().catch(() => ({}));
-    if (res.ok && reply.ok) {
-      msg.textContent = "Sent. Thank you!";
-      chime("ding");
-      form.reset();
-      say("Sent! Eneko has it now.");
-      setTimeout(() => {
-        hide($("#w-mail"), "close");
-        msg.textContent = "";
-      }, 1600);
-    } else {
-      msg.textContent = reply.error || "Could not send. Try again in a moment.";
-      if (window.turnstile && turnstileId !== null) turnstile.reset(turnstileId);
-    }
-  } catch {
-    msg.textContent = "Could not send (offline?).";
-  }
-  send.disabled = false;
-});
-
-/* ---------- Rönty, the helper ---------- */
-const ronty = $("#rt");
-const bubble = $("#bub");
-const tipsShown = new Set();
-
-function wave() {
-  ronty.classList.remove("wave");
-  void ronty.offsetWidth; // reflow, so the animation restarts
-  ronty.classList.add("wave");
-}
-
-function say(text, options = []) {
-  wave();
-  $("#bt").textContent = text;
-  $("#bo").replaceChildren(...options.map(([label, onclick]) =>
-    Object.assign(document.createElement("button"), { textContent: label, onclick })));
-  bubble.hidden = false;
-}
-
-function tipOnce(key, text) {
-  if (tipsShown.has(key)) return;
-  tipsShown.add(key);
-  say(text);
-}
-
-function menu() {
-  say("Hi, I'm Rönty. It looks like you're trying to find out who Eneko is.", [
-    ["Show me the scan", () => {
-      open("w-pacs");
-      say("This is a PACS viewer, where radiologists read images. Drag on the image to change brightness and contrast, or pick Lung from the presets. Something is hiding in there.");
-    }],
-    ["Write an email to Eneko", () => {
-      open("w-mail");
-      if (isPhone()) bubble.hidden = true;
-      else say("Type here and press Send. It goes straight to Eneko's inbox.");
-    }],
-    ["Just looking", () => { bubble.hidden = true; }],
-  ]);
-}
-
-ronty.onclick = () => {
-  if (bubble.hidden) menu();
-  else bubble.hidden = true;
-};
-$("#bub .cl").onclick = () => { bubble.hidden = true; };
-
-// the eyes ease toward the pointer wherever it is, and blink every few seconds
-const eye = { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 };
-
-function look(e) {
-  const r = ronty.getBoundingClientRect();
-  const dx = e.clientX - (r.left + r.width / 2);
-  const dy = e.clientY - (r.top + r.height * .34);
-  const distance = Math.hypot(dx, dy) || 1;
-  const reach = Math.min(1, distance / 220); // far away = eyes fully to the side
-  eye.targetX = dx / distance * reach;
-  eye.targetY = dy / distance * reach;
-  eye.frame ||= requestAnimationFrame(moveEyes);
-}
-
-function moveEyes() {
-  eye.x += (eye.targetX - eye.x) * .25;
-  eye.y += (eye.targetY - eye.y) * .25;
-  const t = `translate(${(eye.x * 3.2).toFixed(2)} ${(eye.y * 3.6).toFixed(2)})`;
-  $("#p1").setAttribute("transform", t);
-  $("#p2").setAttribute("transform", t);
-  const stillMoving = Math.abs(eye.targetX - eye.x) + Math.abs(eye.targetY - eye.y) > .01;
-  eye.frame = stillMoving ? requestAnimationFrame(moveEyes) : 0;
-}
-
-addEventListener("pointermove", look, { passive: true, capture: true });
-addEventListener("pointerdown", look, { passive: true, capture: true });
-setInterval(() => {
-  ronty.classList.add("blink");
-  setTimeout(() => ronty.classList.remove("blink"), 140);
-}, 4200);
-
-/* ---------- start ---------- */
-open("w-pacs");
-draw("SOFT TISSUE");
-slice();
-if (isPhone()) {
-  status("Tap _ or ✕ to see the desktop");
-  setTimeout(wave, 1400); // on a phone a bubble would cover the scan, so Rönty just waves
-} else {
-  setTimeout(menu, 900);
-}
-})();
-</script>
 </body>
 </html>
