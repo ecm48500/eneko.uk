@@ -1,4 +1,4 @@
-// The desktop around the windows: icons, start menu, clock, and the Turn Off dialog.
+// The desktop around the windows: icons, start menu, and the Turn Off dialog.
 import { $, $$, isPhone } from "./dom.js";
 import { open } from "./windows.js";
 import { chime } from "./sounds.js";
@@ -41,37 +41,6 @@ startButton.onclick = (e) => {
   startButton.setAttribute("aria-expanded", String(!startMenu.hidden));
 };
 document.addEventListener("open", closeStart); // any window opening closes the menu
-
-/* ---------- clock (double-click it to clock in and out) ---------- */
-const time = (date, hour = "numeric") => date.toLocaleTimeString([], { hour, minute: "2-digit" });
-const tick = () => { $("#clk").textContent = time(new Date()); };
-tick();
-setInterval(tick, 15000);
-
-let clockedInAt = null;
-$("#clk").ondblclick = () => {
-  const now = new Date();
-  if (!clockedInAt) {
-    clockedInAt = now;
-    balloon(`Clocked in · ${time(now, "2-digit")}`, "Registro de jornada saved. Double-click again to clock out.");
-  } else {
-    const minutes = Math.max(1, Math.round((now - clockedInAt) / 60000));
-    balloon(`Clocked out · ${time(now, "2-digit")}`, `You spent ${minutes} min on Eneko. Logged, approved, no paperwork.`);
-    clockedInAt = null;
-  }
-};
-
-// XP notification balloon above the tray
-const note = $("#bal");
-let noteTimer;
-note.querySelector("button").onclick = () => { note.hidden = true; };
-function balloon(title, text) {
-  note.querySelector("b").textContent = title;
-  note.querySelector("span").textContent = text;
-  note.hidden = false;
-  clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => { note.hidden = true; }, 7000);
-}
 
 /* ---------- Turn Off Computer ---------- */
 const dialog = $("#tod");

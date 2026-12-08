@@ -102,6 +102,27 @@ a{color:inherit}
 #w-bin{left:calc(50% + 10px);top:170px;width:min(380px,calc(100vw - 20px));height:220px}
 #w-readme{left:160px;top:90px;width:min(520px,calc(100vw - 20px));height:min(400px,calc(100% - 110px))}
 
+/* date and time */
+#w-time{left:calc(50% - 160px);top:60px;width:min(400px,100%)}
+.dt{padding:8px;gap:8px;overflow:auto}
+.dt fieldset{border:1px solid #d0d0bf;border-radius:3px;padding:4px 8px 8px}
+.dt legend{color:#0046d5;padding:0 3px}
+.dtrow{display:flex;gap:8px}.dtrow fieldset:first-child{flex:1}
+.dtnav{display:flex;gap:4px;margin-bottom:4px}.dtnav select{flex:1}.dtnav input{width:64px}
+.dt select,.dt input{font:11px Tahoma,sans-serif;border:1px solid #7f9db9;background:#fff;padding:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border:1px solid #7f9db9;text-align:center}
+.days i{font-style:normal;background:#7a96df;color:#fff;padding:1px 0}
+.days button{border:0;background:none;padding:2px 0;cursor:pointer}
+.days button:hover{outline:1px dotted #000}
+.days .on{background:#316ac5;color:#fff}
+.analog{display:block;width:110px;height:110px;margin:2px auto 6px}
+#dt-time{display:block;margin:0 auto;width:110px}
+.world{display:flex;gap:16px}.world div{display:flex;flex-direction:column}.world span{font-size:15px}
+.zone{display:flex;align-items:center;gap:6px}.zone select{flex:1;min-width:0}
+.dtbtns{display:flex;gap:6px}.dtbtns span{flex:1}
+.dtbtns button{min-width:72px;padding:3px 8px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ecebe6);cursor:pointer}
+#tray .clk{color:#fff;padding:0 2px}
+
 /* helper */
 #buddy{position:absolute;right:18px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #buddy>*{pointer-events:auto}
@@ -115,12 +136,16 @@ a{color:inherit}
 #bub .opts button::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd1ff,#1d64d8)}
 #bub .opts button:hover{color:#0b61ff;text-decoration:underline}
 #bub .cl{position:absolute;top:3px;right:5px;border:0;background:none;cursor:pointer;font-size:11px;color:#666}
+#buddy.below #bub{bottom:auto;top:100%;margin:8px 0 0}
+#buddy.below #bub::after{bottom:auto;top:-8px;border-width:1px 0 0 1px}
+#buddy.left #bub{right:auto;left:0}
+#buddy.left #bub::after{right:auto;left:26px}
 #bal{position:fixed;right:6px;bottom:38px;z-index:60;width:250px;background:#ffffe1;border:1px solid #000;border-radius:7px;padding:7px 22px 8px 9px;box-shadow:2px 2px 4px rgba(0,0,0,.35)}
 #bal b{display:block;margin-bottom:3px}
 #bal:after{content:"";position:absolute;right:34px;bottom:-9px;border:9px solid transparent;border-top-color:#000;border-bottom:0}
 #bal button{position:absolute;top:3px;right:5px;border:0;background:none;cursor:pointer}
 #bal[hidden]{display:none}
-#rt{width:70px;height:175px;background:none;border:0;padding:0;cursor:pointer;animation:bob 3.4s ease-in-out infinite;will-change:transform}
+#rt{width:70px;height:175px;background:none;border:0;padding:0;cursor:grab;touch-action:none;animation:bob 3.4s ease-in-out infinite;will-change:transform}
 #hnd{display:block;width:100%;height:100%;transform-origin:50% 100%}
 #hnd svg{display:block;width:100%;height:100%;overflow:visible}
 #rt.wave #hnd{animation:wave .45s ease-in-out 4 alternate}
@@ -194,16 +219,14 @@ a{color:inherit}
 @media (max-width:700px){
   #icons{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;width:calc(100% - 16px);height:auto}
   .ico{width:auto}
-  /* phone: windows open as sheets above the desktop; PACS starts maximised */
-  #desk .win:not(.maximized){left:6px!important;top:auto!important;bottom:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 156px)!important}
   #desk .win.maximized{border-width:0}#desk .win.maximized .tb{border-radius:0;margin:0}
   #desk input,#desk textarea,#desk select{font-size:16px!important}
   #tasks button{flex-basis:110px}
-  #tray .clk,#ql{display:none}
+  #ql,#tray>svg{display:none}
   .ov .x{display:none}
   #rt{width:34px;height:85px}
-  #buddy{right:12px;bottom:auto;top:66px;flex-direction:column-reverse}
-  #bub{right:4px;bottom:auto;top:100%;margin:8px 0 0;max-width:min(300px,calc(100vw - 32px))}#bub::after{bottom:auto;top:-8px;right:12px;border-width:1px 0 0 1px}
+  #buddy{right:12px;bottom:auto;top:66px}
+  #bub{right:4px;max-width:min(300px,calc(100vw - 32px))}#bub::after{right:12px}#buddy.left #bub::after{left:12px}
   .txt{padding-top:3.4rem;padding-bottom:3rem;font-size:13px}
   .vp{--ovt:46px}
 }

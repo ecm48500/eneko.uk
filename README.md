@@ -18,11 +18,13 @@ public/                  everything the browser gets
 ├── js/
 │   ├── main.js          start here: loads every feature, opens the viewer
 │   ├── dom.js           tiny shared helpers
-│   ├── windows.js       open, minimise, maximise, close, drag, taskbar
-│   ├── desktop.js       icons, start menu, clock, Turn Off dialog
+│   ├── windows.js       open, minimise, maximise, close, drag, taskbar;
+│   │                    windows always stay inside the screen
+│   ├── desktop.js       icons, start menu, Turn Off dialog
+│   ├── clock.js         taskbar clock and the Date and Time window
 │   ├── pacs.js          the image viewer (window/level, presets, measuring)
 │   ├── mail.js          the Mail window and sending
-│   ├── ronty.js         Rönty, the helper
+│   ├── ronty.js         Rönty, the helper (draggable)
 │   ├── sounds.js        synthesised chimes
 │   └── omarchy/         the Linux desktop, loaded only when you switch to it
 │       ├── omarchy.js   tiling window manager, launcher, keys

@@ -1,9 +1,12 @@
 // Rönty, the helper: a speech bubble with options, eyes that follow the pointer, a blink, a wave.
-import { $, isPhone } from "./dom.js";
+// Drag him anywhere on the desktop; a click (without moving) opens his menu.
+import { $, clamp, isPhone } from "./dom.js";
 import { open } from "./windows.js";
 
 const ronty = $("#rt");
 const bubble = $("#bub");
+const buddy = $("#buddy");
+const desk = $("#desk");
 const tipsShown = new Set();
 
 export function wave() {
@@ -19,6 +22,14 @@ export function say(text, options = []) {
   $("#bo").replaceChildren(...options.map(([label, onclick]) =>
     Object.assign(document.createElement("button"), { textContent: label, onclick })));
   bubble.hidden = false;
+  placeBubble();
+}
+
+// the bubble opens toward the roomier side, so it never leaves the screen
+function placeBubble() {
+  const r = ronty.getBoundingClientRect();
+  buddy.classList.toggle("below", r.top < 220);
+  buddy.classList.toggle("left", r.left + r.width / 2 < desk.clientWidth / 2);
 }
 
 // a tip that shows only the first time
@@ -43,7 +54,41 @@ export function menu() {
   ]);
 }
 
+// drag to move; a press that barely moves counts as a click
+let moved = false;
+ronty.addEventListener("pointerdown", (e) => {
+  if (e.button) return;
+  const startX = e.clientX - buddy.offsetLeft;
+  const startY = e.clientY - buddy.offsetTop;
+  const from = [e.clientX, e.clientY];
+  moved = false;
+  const move = (e) => {
+    if (!moved && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 5) return;
+    moved = true;
+    moveTo(e.clientX - startX, e.clientY - startY);
+  };
+  const stop = () => {
+    ronty.removeEventListener("pointermove", move);
+    ronty.removeEventListener("pointerup", stop);
+  };
+  ronty.setPointerCapture(e.pointerId);
+  ronty.addEventListener("pointermove", move);
+  ronty.addEventListener("pointerup", stop);
+});
+
+function moveTo(x, y) {
+  Object.assign(buddy.style, {
+    left: clamp(x, 0, desk.clientWidth - buddy.offsetWidth) + "px",
+    top: clamp(y, 0, desk.clientHeight - buddy.offsetHeight) + "px",
+    right: "auto",
+    bottom: "auto",
+  });
+  placeBubble();
+}
+addEventListener("resize", () => { if (buddy.style.left) moveTo(buddy.offsetLeft, buddy.offsetTop); });
+
 ronty.onclick = () => {
+  if (moved) return;
   if (bubble.hidden) menu();
   else bubble.hidden = true;
 };

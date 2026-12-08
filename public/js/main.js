@@ -4,6 +4,7 @@ import { isPhone } from "./dom.js";
 import "./sounds.js";
 import { open } from "./windows.js";
 import "./desktop.js";
+import "./clock.js";
 import { draw, slice, status } from "./pacs.js";
 import "./mail.js";
 import { menu, wave } from "./ronty.js";

@@ -1,5 +1,6 @@
 // XP windows: open, minimise, maximise, close, drag, and the taskbar buttons.
 // Each window is a <section class="win"> in index.html. Opening one fires an "open" event on it.
+// Like a real screen, the desktop's edges are hard limits: windows always stay fully on it.
 import { $, $$, clamp, isPhone } from "./dom.js";
 
 const wins = $$(".win");
@@ -20,8 +21,10 @@ export function open(id) {
   const w = $("#" + id);
   w.hidden = false;
   w.classList.remove("minimized");
+  w.dispatchEvent(new Event("open", { bubbles: true })); // first, so the app can fill itself in
+  if (!w.dataset.placed) place(w);
+  fit(w);
   raise(w);
-  w.dispatchEvent(new Event("open", { bubbles: true }));
 }
 
 export function hide(w, how = "close") { // how: "close" or "minimize"
@@ -31,6 +34,26 @@ export function hide(w, how = "close") { // how: "close" or "minimize"
   if (next) raise(next);
   else renderTaskbar();
 }
+
+// first opening: CSS gives each window its spot; on a phone it starts as a sheet below the icons
+function place(w) {
+  w.dataset.placed = "1";
+  if (!isPhone()) return;
+  Object.assign(w.style, { left: "6px", width: desk.clientWidth - 12 + "px" });
+  const height = Math.min(w.offsetHeight, desk.clientHeight - 150); // short windows keep their own height
+  Object.assign(w.style, { height: height + "px", top: desk.clientHeight - height - 6 + "px" });
+}
+
+// keep a window fully on the desktop: shrink it if the screen is smaller, then pull it inside
+function fit(w) {
+  const width = Math.min(w.offsetWidth, desk.clientWidth);
+  const height = Math.min(w.offsetHeight, desk.clientHeight);
+  if (width < w.offsetWidth) w.style.width = width + "px";
+  if (height < w.offsetHeight) w.style.height = height + "px";
+  w.style.left = clamp(w.offsetLeft, 0, desk.clientWidth - width) + "px";
+  w.style.top = clamp(w.offsetTop, 0, desk.clientHeight - height) + "px";
+}
+addEventListener("resize", () => wins.filter((w) => !w.hidden).forEach(fit));
 
 function renderTaskbar() {
   const active = topWindow();
@@ -57,16 +80,14 @@ for (const w of wins) {
   titleBar.addEventListener("pointerdown", (e) => drag(e, w, titleBar));
 }
 
-// move a window by its title bar (not on phones, not when maximised)
+// move a window by its title bar, mouse or finger (not when maximised)
 function drag(e, w, titleBar) {
-  if (e.button || e.target.closest("button") || isPhone() || w.classList.contains("maximized")) return;
-  const box = w.getBoundingClientRect();
-  const area = desk.getBoundingClientRect();
-  const dx = e.clientX - box.left;
-  const dy = e.clientY - box.top;
+  if (e.button || e.target.closest("button") || w.classList.contains("maximized")) return;
+  const dx = e.clientX - w.offsetLeft;
+  const dy = e.clientY - w.offsetTop;
   const move = (e) => {
-    w.style.left = clamp(e.clientX - dx - area.left, 80 - box.width, area.width - 80) + "px";
-    w.style.top = clamp(e.clientY - dy - area.top, 0, area.height - 28) + "px";
+    w.style.left = clamp(e.clientX - dx, 0, desk.clientWidth - w.offsetWidth) + "px";
+    w.style.top = clamp(e.clientY - dy, 0, desk.clientHeight - w.offsetHeight) + "px";
   };
   const stop = () => {
     titleBar.removeEventListener("pointermove", move);
