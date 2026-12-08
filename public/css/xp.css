@@ -105,13 +105,13 @@ a{color:inherit}
 /* helper */
 #buddy{position:absolute;right:18px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #buddy>*{pointer-events:auto}
-#bub{position:relative;max-width:250px;background:#ffffe1;border:1px solid #000;border-radius:8px;padding:9px 18px 8px 10px;box-shadow:2px 2px 4px rgba(0,0,0,.35);margin-right:26px}
+#bub{position:absolute;right:26px;bottom:100%;margin-bottom:8px;width:max-content;max-width:250px;background:#ffffe1;border:1px solid #000;border-radius:8px;padding:9px 18px 8px 10px;box-shadow:2px 2px 4px rgba(0,0,0,.35)}
 #bub[hidden]{display:none}
 #bub::after{content:"";position:absolute;right:26px;bottom:-8px;width:14px;height:14px;background:#ffffe1;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg)}
 #bub p{font-size:11.5px;line-height:1.4}
-#bub .opts{display:flex;flex-direction:column;gap:3px;margin-top:7px}
+#bub .opts{display:flex;flex-direction:column;margin-top:4px}
 #bub .opts:empty{display:none}
-#bub .opts button{text-align:left;background:none;border:0;cursor:pointer;display:flex;gap:5px;align-items:baseline;padding:1px 0}
+#bub .opts button{text-align:left;background:none;border:0;cursor:pointer;display:flex;gap:5px;align-items:center;min-height:24px;padding:0}
 #bub .opts button::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd1ff,#1d64d8)}
 #bub .opts button:hover{color:#0b61ff;text-decoration:underline}
 #bub .cl{position:absolute;top:3px;right:5px;border:0;background:none;cursor:pointer;font-size:11px;color:#666}
@@ -203,7 +203,7 @@ a{color:inherit}
   .ov .x{display:none}
   #rt{width:34px;height:85px}
   #buddy{right:12px;bottom:auto;top:66px;flex-direction:column-reverse}
-  #bub{margin-right:4px;max-width:min(300px,calc(100vw - 32px))}#bub::after{bottom:auto;top:-8px;right:12px;border-width:1px 0 0 1px}
+  #bub{right:4px;bottom:auto;top:100%;margin:8px 0 0;max-width:min(300px,calc(100vw - 32px))}#bub::after{bottom:auto;top:-8px;right:12px;border-width:1px 0 0 1px}
   .txt{padding-top:3.4rem;padding-bottom:3rem;font-size:13px}
   .vp{--ovt:46px}
 }
